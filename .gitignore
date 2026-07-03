@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+
+# Node / JupyterLab
+node_modules/
+lib/
+*.tsbuildinfo
+*.labextension
+.jupyterlab_build/
+.eslintcache
+
+# Built labextension output
+notebook_ide_frontend/
+
+# Test notebooks
+Untitled*.ipynb
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+
+# K8s
+*.local
+kubeconfig*
+!k8s/
+
+# IDE
+.vscode/
+.idea/
+.qoder/
+*.swp
+*.swo
+*~
+
+# Yarn PnP (using node-modules linker)
+.yarn/
+.pnp.cjs
+.pnp.loader.mjs
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets
+*.pem
+*.key
+*.crt
+secrets.yaml
+!k8s/
+
+# Docker
+*.tar.gz
+
+# Logs
+*.log
+logs/

@@ -1,0 +1,86 @@
+# ============================================================
+# Kernel Gateway Deployment
+# Jupyter Kernel Gateway - proxies remote kernel containers
+# ============================================================
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kernel-gateway
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: kernel-gateway
+    app.kubernetes.io/part-of: notebook-ide
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kernel-gateway
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kernel-gateway
+        app.kubernetes.io/part-of: notebook-ide
+    spec:
+      serviceAccountName: notebook-ide-sa
+      containers:
+        - name: kernel-gateway
+          image: jupyter-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8888
+              name: gateway-http
+              protocol: TCP
+          env:
+            - name: JUPYTER_GATEWAY_PORT
+              value: "8888"
+            - name: JUPYTER_GATEWAY_IP
+              value: "0.0.0.0"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          livenessProbe:
+            httpGet:
+              path: /api
+              port: 8888
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api
+              port: 8888
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: gateway-config
+              mountPath: /etc/jupyter
+              readOnly: true
+      volumes:
+        - name: gateway-config
+          configMap:
+            name: notebook-ide-config
+
+---
+# Service: ClusterIP for internal access from jupyter-server
+apiVersion: v1
+kind: Service
+metadata:
+  name: kernel-gateway
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: kernel-gateway
+    app.kubernetes.io/part-of: notebook-ide
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: kernel-gateway
+  ports:
+    - name: gateway-http
+      port: 8888
+      targetPort: 8888
+      protocol: TCP

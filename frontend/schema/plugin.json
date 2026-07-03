@@ -1,0 +1,68 @@
+{
+  "jupyter.lab.setting-icon-label": "Notebook IDE",
+  "title": "Notebook IDE Settings",
+  "description": "Settings for the Notebook IDE K8s lazy kernel extension",
+  "jupyter.lab.menus": {
+    "main": [
+      {
+        "id": "notebook-ide-menu",
+        "label": "Notebook IDE",
+        "rank": 60,
+        "items": [
+          {
+            "command": "notebook-ide:allocate-kernel",
+            "label": "Allocate Kernel"
+          },
+          {
+            "command": "notebook-ide:release-kernel",
+            "label": "Release Kernel"
+          },
+          {
+            "type": "separator"
+          },
+          {
+            "command": "notebook-ide:show-quota",
+            "label": "Show Quota"
+          },
+          {
+            "command": "notebook-ide:resource-config",
+            "label": "Resource Configuration"
+          }
+        ]
+      }
+    ]
+  },
+  "properties": {
+    "autoStartKernel": {
+      "type": "boolean",
+      "default": false,
+      "title": "Auto-start kernel on notebook open",
+      "description": "If true, automatically attempt to start a kernel when opening a notebook. If false (default), the user must manually allocate a kernel before running cells."
+    },
+    "defaultResourceSpec": {
+      "type": "string",
+      "default": "small",
+      "title": "Default resource specification",
+      "description": "The default resource spec to select in the allocation dialog."
+    },
+    "showProgressDialog": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show pod creation progress",
+      "description": "Display a progress dialog showing K8s pod creation steps."
+    },
+    "idleWarningSeconds": {
+      "type": "integer",
+      "default": 60,
+      "title": "Idle warning (seconds)",
+      "description": "Show a warning before the kernel is auto-recycled due to idle timeout. Set to 0 to disable warnings."
+    },
+    "keepAliveInterval": {
+      "type": "integer",
+      "default": 30,
+      "title": "Keep-alive interval (seconds)",
+      "description": "How often to send keep-alive pings to prevent idle timeout."
+    }
+  },
+  "additionalProperties": false
+}

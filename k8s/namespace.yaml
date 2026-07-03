@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: notebook-ide
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+---
+# Additional namespace label for resource isolation
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: notebook-ide-system
+  labels:
+    app.kubernetes.io/name: notebook-ide-system
+    app.kubernetes.io/part-of: notebook-ide
+    # Used for system-level resources (jupyter-server, kernel-gateway)

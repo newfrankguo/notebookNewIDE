@@ -1,0 +1,148 @@
+# ============================================================
+# Jupyter Server Deployment
+# Custom jupyter-server with notebook-ide backend extension
+# ============================================================
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jupyter-server
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: jupyter-server
+    app.kubernetes.io/part-of: notebook-ide
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jupyter-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: jupyter-server
+        app.kubernetes.io/part-of: notebook-ide
+    spec:
+      serviceAccountName: notebook-ide-sa
+      containers:
+        - name: jupyter-server
+          image: jupyter-server:latest  # Built from backend/ + jupyterlab
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8888
+              name: jupyter-http
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: notebook-ide-config
+            - secretRef:
+                name: notebook-ide-secrets
+          env:
+            - name: JUPYTER_CONFIG_DIR
+              value: /etc/jupyter
+            - name: PYTHONPATH
+              value: /opt/notebook-ide/backend
+          command:
+            - jupyter
+            - lab
+            - --ServerApp.ip=0.0.0.0
+            - --ServerApp.port=8888
+            - --ServerApp.jpserver_extensions=notebook_ide_backend=True
+            - --ServerApp.allow_origin=*
+            - --ServerApp.token=
+            - --ServerApp.password=
+            - --NotebookApp.token=
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          livenessProbe:
+            httpGet:
+              path: /lab
+              port: 8888
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /lab
+              port: 8888
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - name: jupyter-config
+              mountPath: /etc/jupyter
+              readOnly: true
+            - name: server-data
+              mountPath: /home/jupyter
+            - name: backend-code
+              mountPath: /opt/notebook-ide/backend
+              readOnly: true
+      volumes:
+        - name: jupyter-config
+          configMap:
+            name: notebook-ide-config
+        - name: server-data
+          persistentVolumeClaim:
+            claimName: jupyter-server-pvc
+        - name: backend-code
+          hostPath:
+            path: /opt/notebook-ide/backend
+            type: Directory
+
+---
+# Service: ClusterIP for internal + optional NodePort for external access
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupyter-server
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: jupyter-server
+    app.kubernetes.io/part-of: notebook-ide
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: jupyter-server
+  ports:
+    - name: jupyter-http
+      port: 8888
+      targetPort: 8888
+      protocol: TCP
+
+---
+# PVC for jupyter-server persistent data (notebook files, configs)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jupyter-server-pvc
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: jupyter-server
+    app.kubernetes.io/part-of: notebook-ide
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: notebook-ide-storage
+  resources:
+    requests:
+      storage: 20Gi
+
+---
+# Secret for sensitive configuration
+apiVersion: v1
+kind: Secret
+metadata:
+  name: notebook-ide-secrets
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+type: Opaque
+stringData:
+  # Override with actual values: kubectl create secret ...
+  KUBE_CONFIG_B64: ""
+  OAUTH_CLIENT_ID: ""
+  OAUTH_CLIENT_SECRET: ""

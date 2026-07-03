@@ -1,0 +1,82 @@
+# ============================================================
+# ConfigMap for Notebook IDE
+# Default resource specs, idle timeout, gateway URL, limits
+# ============================================================
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notebook-ide-config
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+data:
+  # --- Kernel Gateway connection ---
+  KERNEL_GATEWAY_URL: "http://kernel-gateway:8888"
+
+  # --- Idle auto-recycle ---
+  IDLE_TIMEOUT_SECONDS: "300"
+  IDLE_CHECK_INTERVAL_SECONDS: "60"
+
+  # --- Namespace management ---
+  NAMESPACE_PREFIX: "notebook-user"
+
+  # --- Storage ---
+  DEFAULT_PVC_SIZE: "10Gi"
+  STORAGE_CLASS_NAME: "notebook-ide-storage"
+
+  # --- User quotas ---
+  MAX_PODS_PER_USER: "3"
+  MAX_MEMORY_PER_USER: "16Gi"
+  MAX_GPU_PER_USER: "1"
+  MAX_CPU_PER_USER: "8"
+
+  # --- Pod creation ---
+  POD_CREATION_TIMEOUT_SECONDS: "120"
+  POD_TERMINATION_GRACE_PERIOD: "30"
+
+  # --- Default resource specs (JSON) ---
+  RESOURCE_SPECS: |
+    [
+      {
+        "name": "small",
+        "display_name": "Small (1 CPU, 2Gi RAM)",
+        "cpu": "1",
+        "memory": "2Gi",
+        "gpu": 0,
+        "image": "base-notebook:latest",
+        "description": "Lightweight tasks, data exploration"
+      },
+      {
+        "name": "medium",
+        "display_name": "Medium (2 CPU, 4Gi RAM)",
+        "cpu": "2",
+        "memory": "4Gi",
+        "gpu": 0,
+        "image": "base-notebook:latest",
+        "description": "Standard data analysis, ML training"
+      },
+      {
+        "name": "large",
+        "display_name": "Large (4 CPU, 8Gi RAM)",
+        "cpu": "4",
+        "memory": "8Gi",
+        "gpu": 0,
+        "image": "base-notebook:latest",
+        "description": "Heavy computation, large datasets"
+      },
+      {
+        "name": "gpu",
+        "display_name": "GPU (4 CPU, 16Gi RAM, 1 GPU)",
+        "cpu": "4",
+        "memory": "16Gi",
+        "gpu": 1,
+        "image": "gpu-notebook:latest",
+        "description": "Deep learning, GPU-accelerated tasks"
+      }
+    ]
+
+  # --- Logging ---
+  LOG_LEVEL: "INFO"

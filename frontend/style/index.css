@@ -1,0 +1,416 @@
+/*
+ * Notebook IDE Frontend Extension Styles
+ *
+ * Styles for resource config dialog, progress indicator, and status bar items.
+ */
+
+/* --- Resource Config Panel --- */
+.notebook-ide-resource-config {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px;
+  min-width: 480px;
+  max-width: 640px;
+}
+
+.notebook-ide-resource-config-header h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notebook-ide-resource-config-header p {
+  margin: 0;
+  color: var(--jp-content-font-color2);
+  font-size: 13px;
+}
+
+.notebook-ide-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.notebook-ide-spec-card {
+  border: 2px solid var(--jp-border-color1);
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.notebook-ide-spec-card:hover {
+  border-color: var(--jp-brand-color1);
+  background: var(--jp-layout-color2);
+}
+
+.notebook-ide-spec-card.selected {
+  border-color: var(--jp-brand-color1);
+  background: var(--jp-brand-color4);
+}
+
+.notebook-ide-spec-card.has-gpu {
+  border-color: var(--jp-warn-color1);
+}
+
+.notebook-ide-spec-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.notebook-ide-spec-display-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.notebook-ide-gpu-badge {
+  background: var(--jp-warn-color1);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.notebook-ide-spec-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.notebook-ide-spec-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.notebook-ide-spec-label {
+  color: var(--jp-content-font-color2);
+}
+
+.notebook-ide-spec-value {
+  font-weight: 500;
+}
+
+.notebook-ide-spec-description {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--jp-content-font-color3);
+  font-style: italic;
+}
+
+.notebook-ide-spec-summary {
+  padding: 12px;
+  background: var(--jp-layout-color2);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.notebook-ide-resource-config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.notebook-ide-btn {
+  padding: 6px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.notebook-ide-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notebook-ide-btn-cancel {
+  background: var(--jp-layout-color3);
+  color: var(--jp-content-font-color1);
+}
+
+.notebook-ide-btn-cancel:hover:not(:disabled) {
+  background: var(--jp-layout-color4);
+}
+
+.notebook-ide-btn-allocate {
+  background: var(--jp-brand-color1);
+  color: white;
+}
+
+.notebook-ide-btn-allocate:hover:not(:disabled) {
+  background: var(--jp-brand-color2);
+}
+
+/* --- Error Banner --- */
+.notebook-ide-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--jp-error-color4);
+  border: 1px solid var(--jp-error-color2);
+  border-radius: 4px;
+  color: var(--jp-error-color1);
+  font-size: 13px;
+}
+
+.notebook-ide-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--jp-error-color1);
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* --- Progress Indicator --- */
+.notebook-ide-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
+  min-width: 400px;
+  max-width: 500px;
+}
+
+.notebook-ide-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notebook-ide-progress-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notebook-ide-progress-timer {
+  font-size: 13px;
+  color: var(--jp-content-font-color2);
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook-ide-progress-pod-info {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--jp-content-font-color2);
+  padding: 8px;
+  background: var(--jp-layout-color2);
+  border-radius: 4px;
+}
+
+.notebook-ide-progress-message {
+  font-size: 13px;
+  color: var(--jp-content-font-color1);
+}
+
+.notebook-ide-progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notebook-ide-progress-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.notebook-ide-progress-step.done {
+  opacity: 0.6;
+}
+
+.notebook-ide-progress-step.active {
+  background: var(--jp-brand-color4);
+}
+
+.notebook-ide-progress-step.error {
+  background: var(--jp-error-color4);
+}
+
+.notebook-ide-progress-step-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.notebook-ide-progress-step.done .notebook-ide-progress-step-indicator {
+  background: var(--jp-success-color1);
+  color: white;
+}
+
+.notebook-ide-progress-step.active .notebook-ide-progress-step-indicator {
+  background: var(--jp-brand-color1);
+  color: white;
+}
+
+.notebook-ide-progress-step.error .notebook-ide-progress-step-indicator {
+  background: var(--jp-error-color1);
+  color: white;
+}
+
+.notebook-ide-progress-step.pending .notebook-ide-progress-step-indicator {
+  background: var(--jp-layout-color3);
+  color: var(--jp-content-font-color2);
+}
+
+.notebook-ide-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: notebook-ide-spin 0.6s linear infinite;
+}
+
+@keyframes notebook-ide-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.notebook-ide-progress-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notebook-ide-progress-step-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.notebook-ide-progress-step-description {
+  font-size: 11px;
+  color: var(--jp-content-font-color2);
+}
+
+.notebook-ide-progress-success {
+  padding: 12px;
+  background: var(--jp-success-color4);
+  border: 1px solid var(--jp-success-color2);
+  border-radius: 4px;
+  color: var(--jp-success-color1);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* --- Status Bar Item --- */
+.notebook-ide-status-widget {
+  cursor: pointer;
+}
+
+.notebook-ide-status-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.notebook-ide-status-item .notebook-ide-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  font-size: 10px;
+}
+
+.notebook-ide-status-item.running .notebook-ide-status-icon {
+  color: var(--jp-success-color1);
+}
+
+.notebook-ide-status-item.pending .notebook-ide-status-icon {
+  color: var(--jp-warn-color1);
+}
+
+.notebook-ide-status-item.failed .notebook-ide-status-icon {
+  color: var(--jp-error-color1);
+}
+
+.notebook-ide-status-spec {
+  color: var(--jp-content-font-color2);
+  font-size: 11px;
+}
+
+.notebook-ide-status-item.allocating .notebook-ide-status-icon {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--jp-layout-color3);
+  border-top-color: var(--jp-brand-color1);
+  border-radius: 50%;
+  animation: notebook-ide-spin 0.6s linear infinite;
+}
+
+.notebook-ide-status-menu {
+  position: absolute;
+  bottom: 28px;
+  right: 0;
+  background: var(--jp-layout-color1);
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 4px;
+  padding: 8px;
+  min-width: 240px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notebook-ide-status-menu-item {
+  font-size: 12px;
+  color: var(--jp-content-font-color1);
+  padding: 2px 0;
+}
+
+.notebook-ide-status-menu hr {
+  border: none;
+  border-top: 1px solid var(--jp-border-color1);
+  margin: 4px 0;
+}
+
+.notebook-ide-status-menu-action {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 3px;
+  background: var(--jp-error-color1);
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.notebook-ide-status-menu-action:hover {
+  background: var(--jp-error-color2);
+}

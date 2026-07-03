@@ -1,0 +1,100 @@
+# ============================================================
+# RBAC for Notebook IDE
+# ServiceAccount used by jupyter-server to manage kernel Pods
+# ============================================================
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: notebook-ide-sa
+  namespace: notebook-ide
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+
+---
+# ClusterRole: permissions to create/delete user namespaces
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: notebook-ide-namespace-manager
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+rules:
+  # Create/list/delete namespaces for user isolation
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  # ResourceQuota per namespace
+  - apiGroups: [""]
+    resources: ["resourcequotas"]
+    verbs: ["get", "list", "create", "delete"]
+
+---
+# ClusterRoleBinding: bind namespace manager to service account
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: notebook-ide-namespace-binding
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+subjects:
+  - kind: ServiceAccount
+    name: notebook-ide-sa
+    namespace: notebook-ide
+roleRef:
+  kind: ClusterRole
+  name: notebook-ide-namespace-manager
+  apiGroup: rbac.authorization.k8s.io
+
+---
+# ClusterRole: permissions to manage Pods, PVCs, Services in any user namespace
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: notebook-ide-kernel-manager
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+rules:
+  # Pods: create/delete/get/list kernel pods
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "pods/status"]
+    verbs: ["get", "list", "watch", "create", "delete", "update"]
+  # PVCs: persistent storage for user code
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["get", "list", "create", "delete"]
+  # Services: internal ClusterIP for kernel pods
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "create", "delete"]
+  # Events: for debugging pod scheduling issues
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["list", "watch"]
+  # ConfigMaps: store kernel connection info
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "create", "delete", "update"]
+
+---
+# ClusterRoleBinding: bind kernel manager to service account (all namespaces)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: notebook-ide-kernel-binding
+  labels:
+    app.kubernetes.io/name: notebook-ide
+    app.kubernetes.io/part-of: notebook-ide
+subjects:
+  - kind: ServiceAccount
+    name: notebook-ide-sa
+    namespace: notebook-ide
+roleRef:
+  kind: ClusterRole
+  name: notebook-ide-kernel-manager
+  apiGroup: rbac.authorization.k8s.io
